@@ -5,12 +5,14 @@ import "lenis/dist/lenis.css"
 import { createTransition } from "./transition.js"
 import { createWorkshopFilm } from "./workshop-film.js"
 import { createPortfolioEntrance } from "./portfolio-entrance.js"
+import { createPortfolioPagination } from "./portfolio-pagination.js"
 
 gsap.registerPlugin(ScrollTrigger)
 const pages = [...document.querySelectorAll("main > .page")]
 const nav = document.querySelector("#navigation")
 const menuButton = document.querySelector(".menu-toggle")
 const motion = matchMedia("(prefers-reduced-motion: reduce)")
+const portfolioPagination = createPortfolioPagination(document.querySelector("#portfolio"), motion)
 const video = document.querySelector("#hero-video")
 const motionButton = document.querySelector("#motion-control")
 const titles = Object.fromEntries(pages.map((page) => [page.id, page.dataset.title]))
@@ -96,6 +98,7 @@ function setPage(id, focus = false) {
         page.hidden = page.id !== id
     })
     current = id
+    portfolioPagination.sync()
     document.body.dataset.page = id
     document.title = `${titles[id]} — Studio Wood Yo`
     document.querySelectorAll('.header a[href^="#"]').forEach((a) => {

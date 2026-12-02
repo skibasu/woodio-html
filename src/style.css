@@ -890,11 +890,12 @@ body.menu-open {
     grid-row: span 2;
     aspect-ratio: auto;
 }
+
 .project-media {
     position: absolute;
     inset: 0;
     overflow: hidden;
-    background: var(--surface);
+    background: rgba(43, 29, 22, 0.95);
 }
 .project-media img {
     position: absolute;
@@ -930,8 +931,8 @@ body.menu-open {
     position: absolute;
     inset: auto 0 0;
     z-index: 1;
-    padding: 18px 18px;
-    background: rgba(0, 0, 0, 0.4);
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.7);
     pointer-events: none;
 }
 .project-featured h2 {
@@ -961,7 +962,8 @@ html.js #portfolio[data-entrance="waiting"] .project {
         padding: 24px;
     }
     .portfolio-grid {
-        gap: 20px 18px;
+        --portfolio-column-gap: 18px;
+        gap: 20px var(--portfolio-column-gap);
     }
     .project h2 {
         font-size: 20px;
@@ -1027,4 +1029,50 @@ html.js #portfolio[data-entrance="waiting"] .project {
     .portfolio-scene video {
         display: none;
     }
+}
+
+
+.portfolio-pages {
+    position: relative;
+    display: grid;
+    isolation: isolate;
+}
+.portfolio-pages > .portfolio-grid {
+    grid-area: 1 / 1;
+    min-width: 0;
+}
+.portfolio-grid[hidden], .portfolio-pagination[hidden] {
+    display: none;
+}
+.portfolio-mask {
+    position: absolute;
+    pointer-events: none;
+}
+.portfolio-grid.grain-entering {
+    position: relative;
+    z-index: 1;
+    clip-path: url(#portfolio-grain);
+}
+.portfolio-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 32px;
+}
+.portfolio-pagination button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 13px;
+    background: var(--surface);
+    font-size: 13px;
+    color: var(--cream);
+}
+.portfolio-pagination button[aria-current="page"] {
+    background: var(--cream);
+    color: var(--ink);
+}
+.portfolio-autoplay {
+    margin-inline-start: 4px;
 }
